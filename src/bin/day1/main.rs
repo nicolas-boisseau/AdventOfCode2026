@@ -3,13 +3,13 @@ use std::io::{BufRead, BufReader};
 use std::collections::HashMap;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let file = File::open("src/input.txt")?;
+    let file = File::open("src/bin/day1/input.txt")?;
     let reader = BufReader::new(file);
 
     let mut scores = HashMap::new();
 
     for line in reader.lines() {
-        let e = line?.parse::<i32>().unwrap();
+        let e = line?.parse::<i32>()?;
         //println!("{}", line);
 
         *scores.entry(e).or_insert(0) += 1;
