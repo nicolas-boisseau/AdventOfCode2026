@@ -1,15 +1,13 @@
-use std::fs::File;
-use std::io::{BufRead, BufReader};
 use std::collections::HashMap;
+use advent_of_code_2026::read_lines;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let file = File::open("src/bin/day1/input.txt")?;
-    let reader = BufReader::new(file);
+    let raw_content = include_str!("sample.txt");
 
     let mut scores = HashMap::new();
 
-    for line in reader.lines() {
-        let e = line?.parse::<i32>()?;
+    for line in read_lines(raw_content).iter() {
+        let e = line.parse::<i32>()?;
         //println!("{}", line);
 
         *scores.entry(e).or_insert(0) += 1;
