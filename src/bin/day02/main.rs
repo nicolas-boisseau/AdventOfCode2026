@@ -1,4 +1,3 @@
-use std::collections::HashMap;
 use advent_of_code_2026::read_all_as_one_string;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let raw_content = include_str!("sample3.txt");
