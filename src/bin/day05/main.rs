@@ -9,7 +9,7 @@ struct OperationTracker {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let raw_content = include_str!("input.txt");
+    let raw_content = include_str!("sample.txt");
     let alltext = read_all_as_one_string(&raw_content);
 
     let raw_entries = alltext.split(" ").collect::<Vec<&str>>();
