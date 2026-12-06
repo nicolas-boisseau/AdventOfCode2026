@@ -9,7 +9,7 @@ struct OperationTracker {
 }
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let raw_content = include_str!("sample.txt");
+    let raw_content = include_str!("input.txt");
     let alltext = read_all_as_one_string(&raw_content);
 
     let raw_entries = alltext.split(" ").collect::<Vec<&str>>();
@@ -73,6 +73,39 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     println!("Unique values: {:?}", uniques_values);
     println!("Unique values summed: {:?}", uniques_values.iter().sum::<usize>());
+
+    // Part 2 : maximum 4 digits. If an op gives more thant 4 digits, it is ignored.
+    // But no limit on the number of operations.
+    let start_tracker2 = OperationTracker {
+        current_value: 0,
+        applied_operations: Vec::new(),
+    };
+    let mut uniques2_values: Vec<usize> = Vec::new();
+    uniques2_values.push(start_tracker2.current_value);
+    let mut trackers2: Vec<OperationTracker> = Vec::new();
+    trackers2.push(start_tracker2);
+
+    while !trackers2.is_empty() {
+        let mut new_trackers2: Vec<OperationTracker> = Vec::new();
+        for tracker in trackers2.iter() {
+            for op in operations.iter() {
+                let new_value = op.apply(tracker.current_value);
+                if new_value <= 9999 && !uniques2_values.contains(&new_value) {
+                    uniques2_values.push(new_value);
+                    let mut new_tracker = OperationTracker {
+                        current_value: new_value,
+                        applied_operations: tracker.applied_operations.clone(),
+                    };
+                    new_tracker.applied_operations.push(op.get_op_name());
+                    new_trackers2.push(new_tracker);
+                }
+            }
+        }
+        trackers2 = new_trackers2;
+    }
+
+    println!("Unique values (part 2): {:?}", uniques2_values);
+    println!("Unique values summed (part 2): {:?}", uniques2_values.iter().sum::<usize>());
 
     Ok(())
 
